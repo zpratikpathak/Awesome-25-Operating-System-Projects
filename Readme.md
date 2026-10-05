@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+"></a>
   <a href="#test-suite"><img src="https://img.shields.io/badge/Tests-26%2F26%20Passing-10B981?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Tests 26/26 Passing"></a>
-  <a href="#architecture"><img src="https://img.shields.io/badge/Dependencies-Zero%20External-0284C7?style=for-the-badge&logo=gnubash&logoColor=white" alt="Zero Dependencies"></a>
+  <a href="#project-matrix"><img src="https://img.shields.io/badge/Dependencies-Zero%20External-0284C7?style=for-the-badge&logo=gnubash&logoColor=white" alt="Zero Dependencies"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-A855F7?style=for-the-badge&logo=open-source-initiative&logoColor=white" alt="License MIT"></a>
   <a href="#contributing"><img src="https://img.shields.io/badge/PRs-Welcome-F43F5E?style=for-the-badge&logo=github" alt="PRs Welcome"></a>
 </p>
@@ -19,7 +19,6 @@
 ## Table of Contents
 
 - [Overview](#overview)
-- [Architecture Blueprint](#architecture-blueprint)
 - [Project Matrix](#project-matrix)
   - [Beginner Tier](#beginner-tier-0109)
   - [Intermediate Tier](#intermediate-tier-1018)
@@ -41,61 +40,6 @@ This repository provides **26 standalone, zero-external-dependency, fully tested
 - Native low-level assets where relevant (e.g. x86 real-mode assembly MBR `boot.asm`).
 - Built-in assertion test suites (`--test` CLI flag).
 - Comprehensive documentation, architectural diagrams, algorithms, and complexity analysis.
-
----
-
-## Architecture Blueprint
-
-The following diagram illustrates how the projects map to real-world operating system layers:
-
-```mermaid
-graph TD
-    subgraph UserSpace ["User Space & Applications"]
-        P09["09 CLI Shell"]
-        P11["11 Multi-threaded Web Server"]
-        P13["13 Process Monitor"]
-        P20["20 Bytecode Virtual Machine"]
-        P22["22 Distributed Raft Store"]
-    end
-
-    subgraph IPCConcurrency ["Concurrency & Synchronization"]
-        P04["04 Producer-Consumer"]
-        P05["05 Dining Philosophers"]
-        P06["06 Readers-Writers"]
-        P14["14 IPC Message Broker"]
-        P15["15 Green Thread Fiber Scheduler"]
-        P17["17 Mutex & Semaphores from Atomics"]
-        P26["26 Microkernel IPC Core"]
-    end
-
-    subgraph MemoryCPU ["Kernel Resource Managers"]
-        P01["01 CPU Schedulers"]
-        P02["02 Paging & Allocation"]
-        P03["03 Page Replacement"]
-        P07["07 Banker's Deadlock Avoidance"]
-        P10["10 Buddy & Free-List Allocator"]
-        P16["16 Real-Time Schedulers (RMS / EDF)"]
-        P18["18 CPU Cache Hierarchy"]
-        P21["21 Copy-on-Write (COW) Fork"]
-        P25["25 Multi-Level Feedback Queue (MLFQ)"]
-    end
-
-    subgraph StorageDrivers ["Storage & Device Drivers"]
-        P08["08 Disk Schedulers"]
-        P12["12 Virtual FAT File System"]
-        P23["23 Linux Char Device Driver"]
-        P24["24 Log-Structured File System (LFS)"]
-    end
-
-    subgraph HardwareBoot ["Hardware & Bootstrap"]
-        P19["19 x86 MBR Bootloader & Protected Mode"]
-    end
-
-    UserSpace --> IPCConcurrency
-    IPCConcurrency --> MemoryCPU
-    MemoryCPU --> StorageDrivers
-    StorageDrivers --> HardwareBoot
-```
 
 ---
 
